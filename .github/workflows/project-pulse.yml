@@ -1,0 +1,91 @@
+name: Refresh Project Pulse
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/project-pulse.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-profile-project-pulse
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'AuditorDevansh/AuditorDevansh' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Build card from public repository metadata
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import datetime
+          import html
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          owner = 'AuditorDevansh'
+          projects = (
+              ('Ground Truth', 'Offline-first-local-issue-reporter---Ground-Truth-'),
+              ('3D Portfolio', '3D_Portfolio__world-'),
+              ('A to Z DSA', 'A_to_Z_DSA'),
+          )
+          asset = f'/repos/{owner}/{owner}/contents/assets/project-pulse.svg'
+
+          def api(path, payload=None, authenticated=False):
+              headers = {'Accept': 'application/vnd.github+json',
+                         'User-Agent': 'auditor-devansh-project-pulse',
+                         'X-GitHub-Api-Version': '2022-11-28'}
+              if authenticated:
+                  headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+              body = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request('https://api.github.com' + path, data=body,
+                                           headers=headers, method='GET' if body is None else 'PUT')
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  return json.load(response)
+
+          rows = []
+          for i, (label, name) in enumerate(projects):
+              record = api(f'/repos/{owner}/{name}')
+              if record.get('private') is not False or not record.get('pushed_at'):
+                  raise RuntimeError(f'Expected public push metadata for {name}')
+              date = datetime.date.fromisoformat(record['pushed_at'][:10]).isoformat()
+              y = 62 + i * 53
+              rows.append(f'<rect x="20" y="{y}" width="920" height="45" rx="10" fill="#112F49"/>'
+                          f'<text x="42" y="{y+29}" fill="#ECF8FF" font-size="20">{html.escape(label)}</text>'
+                          f'<text x="913" y="{y+28}" text-anchor="end" fill="#A2DDF5" font-size="17">{date}</text>')
+          svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="234" viewBox="0 0 960 234" role="img">'
+                 '<title>Project Pulse – last public repository push dates in UTC</title>'
+                 '<rect width="960" height="234" rx="20" fill="#082139"/>'
+                 '<g font-family="DejaVu Sans, Arial, sans-serif">'
+                 '<text x="40" y="40" fill="#7CDAFF" font-size="18" font-weight="700" letter-spacing="1.5">PROJECT PULSE</text>'
+                 '<text x="913" y="40" text-anchor="end" fill="#A2DDF5" font-size="15">LAST PUSH · UTC</text>'
+                 + ''.join(rows) + '</g></svg>\n').encode()
+
+          try:
+              current = api(asset + '?ref=main', authenticated=True)
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+              current = None
+          if current and base64.b64decode(current['content']) == svg:
+              print('No change in public push dates.')
+          else:
+              payload = {'message': 'Refresh public project pulse', 'branch': 'main',
+                         'content': base64.b64encode(svg).decode()}
+              if current:
+                  payload['sha'] = current['sha']
+              result = api(asset, payload, authenticated=True)
+              print('Updated Project Pulse:', result['commit']['sha'])
+          PY
