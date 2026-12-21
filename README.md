@@ -42,6 +42,12 @@ I came to development through CRM support. Now I’m pursuing an MCA and buildin
 
 [**03 · A to Z DSA ↗**](https://github.com/AuditorDevansh/A_to_Z_DSA) · My C++ practice log, including merge sort and quicksort.
 
+### 📡 Project Pulse
+
+![Last push dates for Ground Truth, 3D Portfolio, and A to Z DSA.](./assets/project-pulse.svg)
+
+*Refreshed weekly by [GitHub Actions](https://github.com/AuditorDevansh/AuditorDevansh/actions/workflows/project-pulse.yml). Shows last pushes to these public repositories, not private activity.*
+
 ## 🧭 Trailhead to hands-on
 
 **Learn** → Completed Astrea winter training in Data Cloud, Marketing Cloud Next and Tableau. Reached Trailhead Ranger, completed three quests, and finished the AIforce Foundations **prep trail**.
