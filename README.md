@@ -2,13 +2,21 @@
 
 # Devansh Mishra
 
-**I like building systems that know when to stop.** A scheduling assistant should record an approved absence, but not silently move five appointments. An offline app should save your report, not make you start over when the network drops.
+**Build the useful thing. Make the next step obvious.**
 
-I came to development through CRM support. Now I’m pursuing an MCA and building with Salesforce Flow, Apex and MCP.
+I came to development through CRM support. Today I build Salesforce automation and web apps around a question I still ask: **what happens when things don’t go to plan?**
 
-[🌐 Portfolio](https://3-d-portfolio-world.vercel.app) · [☁️ Trailhead](https://www.salesforce.com/trailblazer/devanshm29) · [↗ LinkedIn](https://www.linkedin.com/in/devansh-mishra-013426253/)
+[Portfolio ↗](https://3-d-portfolio-world.vercel.app) · [Trailhead ↗](https://www.salesforce.com/trailblazer/devanshm29) · [LinkedIn ↗](https://www.linkedin.com/in/devansh-mishra-013426253/)
 
-## 🔎 Field test: what should the agent *not* do?
+<table>
+<tr>
+<td width="33%" valign="top"><strong>01 / SALESFORCE</strong><br><a href="#salesforce-demo">See the demo ↓</a><br>An assistant that knows when not to act.</td>
+<td width="33%" valign="top"><strong>02 / PUBLIC BUILDS</strong><br><a href="#public-projects">Explore the projects ↓</a><br>Apps that handle real constraints.</td>
+<td width="33%" valign="top"><strong>03 / TRAILHEAD</strong><br><a href="#trailhead-journey">Follow the journey ↓</a><br>What I learn, build, and share.</td>
+</tr>
+</table>
+
+## Salesforce demo
 
 ![Healthcare scheduling demo: approval-gated Flow records an absence; the read-only Apex tool returns options for staff to review. Test result: five affected appointments, zero confirmed alternatives, and no appointments moved.](./assets/scheduling-field-test.svg)
 
@@ -23,7 +31,7 @@ I came to development through CRM support. Now I’m pursuing an MCA and buildin
 
 </details>
 
-## 🎛️ Pick a project
+## Public projects
 
 <table>
 <tr>
@@ -42,13 +50,16 @@ I came to development through CRM support. Now I’m pursuing an MCA and buildin
 
 [**03 · A to Z DSA ↗**](https://github.com/AuditorDevansh/A_to_Z_DSA) · My C++ practice log, including merge sort and quicksort.
 
-### 📡 Project Pulse
+<details>
+<summary><strong>📡 Project Pulse · See repository activity</strong></summary>
 
 ![Last push dates for Ground Truth, 3D Portfolio, and A to Z DSA.](./assets/project-pulse.svg)
 
 *Refreshed weekly by [GitHub Actions](https://github.com/AuditorDevansh/AuditorDevansh/actions/workflows/project-pulse.yml). Shows last pushes to these public repositories, not private activity.*
 
-## 🧭 Trailhead to hands-on
+</details>
+
+## Trailhead journey
 
 **Learn** → Completed Astrea winter training in Data Cloud, Marketing Cloud Next and Tableau. Reached Trailhead Ranger, completed three quests, and finished the AIforce Foundations **prep trail**.
 
