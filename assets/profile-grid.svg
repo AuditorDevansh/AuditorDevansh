@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 346" width="1120" height="346" role="img" aria-labelledby="title desc">
+<title id="title">Devansh Mishra</title><desc id="desc">A profile dashboard highlighting Salesforce automation, read-only planning and offline-first systems.</desc>
+<rect width="1120" height="346" rx="26" fill="#061523"/>
+<g stroke="#26465D"><rect x="20" y="20" width="662" height="306" rx="19" fill="#0C263B"/><rect x="696" y="20" width="404" height="147" rx="19" fill="#C8F0FF"/><rect x="696" y="181" width="404" height="145" rx="19" fill="#132D46"/></g>
+<g font-family="DejaVu Sans Mono, monospace" font-size="17" letter-spacing="1">
+<text x="51" y="65" fill="#9CDDF8">AUDITORDEVANSH / PROFILE</text>
+<text x="724" y="62" fill="#18506A">01 / DESIGN RULE</text>
+<text x="724" y="224" fill="#9CDDF8">02 / ENGINEERING HABIT</text>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="45" y="180" fill="#F1F8FF" font-weight="700" font-size="66" letter-spacing="-3">Devansh Mishra</text>
+<text x="51" y="227" fill="#BDE7FB" font-size="25">Salesforce • Automation • Integrations</text>
+<path d="M51 263H649" stroke="#315773"/>
+<text x="51" y="298" fill="#A9C9DD" font-size="19">Build carefully. Show what happened.</text>
+<text x="724" y="108" fill="#0A2D45" font-size="27" font-weight="700">Approve the write.</text>
+<text x="724" y="138" fill="#0A2D45" font-size="23">Keep the plan read-only.</text>
+<text x="724" y="272" fill="#F1F8FF" font-size="26" font-weight="700">Plan for interruptions.</text>
+<text x="724" y="302" fill="#BDE7FB" font-size="21">Make retries safe.</text>
+</g></svg>
