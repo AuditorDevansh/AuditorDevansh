@@ -2,47 +2,54 @@
 
 # Devansh Mishra
 
-I’m a BCA graduate pursuing an MCA, with CRM support experience and hands-on Salesforce practice. I build workflows that tell people what happened, what didn’t, and what still needs their decision.
+**I like building systems that know when to stop.** A scheduling assistant should record an approved absence, but not silently move five appointments. An offline app should save your report, not make you start over when the network drops.
 
-[**Portfolio ↗**](https://3-d-portfolio-world.vercel.app) · [**Trailhead ↗**](https://www.salesforce.com/trailblazer/devanshm29) · [**LinkedIn ↗**](https://www.linkedin.com/in/devansh-mishra-013426253/)
+I came to development through CRM support. Now I’m pursuing an MCA and building with Salesforce Flow, Apex and MCP.
 
-## 01 · Selected builds
+[🌐 Portfolio](https://3-d-portfolio-world.vercel.app) · [☁️ Trailhead](https://www.salesforce.com/trailblazer/devanshm29) · [↗ LinkedIn](https://www.linkedin.com/in/devansh-mishra-013426253/)
 
-### Healthcare scheduling assistant
-`Salesforce Flow` · `Invocable Apex` · `MCP` · **Synthetic demo**
+## 🔎 Field test: what should the agent *not* do?
 
-**The problem:** A coordinator needs to record an absence without an assistant changing the appointment book.
+![Healthcare scheduling demo: approval-gated Flow records an absence; the read-only Apex tool returns options for staff to review. Test result: five affected appointments, zero confirmed alternatives, and no appointments moved.](./assets/scheduling-field-test.svg)
 
-**What I built:** An approval-gated Flow records the absence and reuses an exact existing record on retry. A separate read-only Apex tool identifies affected appointments and checks possible alternatives.
-
-**What happened:** The test found five affected appointments and no confirmed alternatives. All five were flagged for staff review. No appointments were changed.
-
-### [Ground Truth ↗](https://github.com/AuditorDevansh/Offline-first-local-issue-reporter---Ground-Truth-)
-`Offline-first web app` · **First Commit at Bharat Builds**
-
-Reports are saved locally when the connection drops and synced when it returns. The design starts with a simple question: what happens to someone’s work if the network disappears mid-task?
-
-### [3D Portfolio ↗](https://3-d-portfolio-world.vercel.app) · [C++ algorithms ↗](https://github.com/AuditorDevansh/A_to_Z_DSA)
-
-An explorable web portfolio and a practice log for algorithms, including merge sort and quicksort.
-
-## 02 · Salesforce learning log
-
-- **AIforce League:** Six Challenge 1 Build tasks and four Challenge 2 Build tasks passed. The Slackforce exercise reinforced a useful distinction: a document marked **Received** isn’t the same as one that’s verified or approved.
-- **Trailhead:** Ranger. Completed three quests covering Trailblazer Community, Datablazer and AI Foundations, plus the AIforce Foundations **prep trail**.
-- **Astrea winter training:** Completed training in Data Cloud, Marketing Cloud Next and Tableau.
+**The interesting result wasn’t a booking.** My synthetic AIforce League demo found five affected appointments, but no verified alternative slots. It sent all five for staff review rather than guessing.
 
 <details>
-<summary><strong>The tools I reach for</strong></summary>
+<summary><strong>Open the build notes →</strong></summary>
 
-- **Salesforce:** Flow, Apex, Salesforce CLI and platform configuration
-- **Integrations:** MCP and Slack workflows
-- **Development:** JavaScript, C++, Git and VS Code
+1. **Log the absence only after approval.** An autolaunched Flow records it once or returns the existing record for an exact retry.
+2. **Plan without changing data.** Invocable Apex reads the schedule and considers availability and patient preferences. It cannot book, cancel or reschedule.
+3. **Keep the two paths separate.** The MCP server exposes the write and read-only actions as different tools.
 
 </details>
 
-## 03 · Community and what’s next
+## 🎛️ Pick a project
 
-I was recognized during AIforce League for helping peers troubleshoot. I also [reported four broken learning links](https://github.com/microsoft/AI-For-Beginners/issues/645) in Microsoft’s AI for Beginners repo; a maintainer fixed them.
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/AuditorDevansh/Offline-first-local-issue-reporter---Ground-Truth-">01 · Ground Truth ↗</a></h3>
+<p><strong>What if the network drops halfway through?</strong></p>
+<p>Draft an issue report offline. The app queues it locally and syncs it later. Built for First Commit at Bharat Builds.</p>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://3-d-portfolio-world.vercel.app">02 · 3D Portfolio ↗</a></h3>
+<p><strong>What if a portfolio felt like a place?</strong></p>
+<p>A browser experience that lets visitors explore projects instead of scrolling through another gallery.</p>
+</td>
+</tr>
+</table>
 
-I’m looking for an entry-level Salesforce admin, development or implementation role where I can build, test and learn with a team. Outside the editor, I play chess and review the move that looked right at the time.
+[**03 · A to Z DSA ↗**](https://github.com/AuditorDevansh/A_to_Z_DSA) · My C++ practice log, including merge sort and quicksort.
+
+## 🧭 Trailhead to hands-on
+
+**Learn** → Completed Astrea winter training in Data Cloud, Marketing Cloud Next and Tableau. Reached Trailhead Ranger, completed three quests, and finished the AIforce Foundations **prep trail**.
+
+**Build** → Passed all six Week 1 and four Week 2 AIforce League Build tasks. In the Slackforce client-onboarding exercise, my takeaway was simple: **received is not approved.**
+
+**Give back** → Recognized during AIforce League for helping peers troubleshoot. I also [reported four broken learning links](https://github.com/microsoft/AI-For-Beginners/issues/645) in Microsoft’s AI for Beginners repo; a maintainer fixed them.
+
+---
+
+**Open to entry-level Salesforce admin, development, and implementation roles.** If you’re building with Flow, Apex, or MCP, [say hello](https://www.linkedin.com/in/devansh-mishra-013426253/). Outside the editor: chess, especially reviewing the move I was sure was right.
